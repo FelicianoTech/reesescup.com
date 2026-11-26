@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #111;
+    }
+    .mosaic {
+      column-count: 4;       /* Number of columns on desktop */
+      column-gap: 16px;      /* Space between columns */
+    }
+    .mosaic img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 16px;   /* Space between stacked images */
+      border-radius: 6px;
+      break-inside: avoid;   /* Prevents images from splitting across columns */
+    }
+    /* Responsive breakpoints */
+    @media (max-width: 1000px) { .mosaic { column-count: 3; } }
+    @media (max-width: 700px)  { .mosaic { column-count: 2; } }
+    @media (max-width: 450px)  { .mosaic { column-count: 1; } }
+  </style>
+</head>
+<body>
+
+  <div class="mosaic" id="gallery"></div>
+
+  <script>
+    fetch('./images.json')
+      .then(res => res.json())
+      .then(files => {
+        const gallery = document.getElementById('gallery');
+        files.forEach(file => {
+          const img = document.createElement('img');
+          img.src = `photos/${file}`;
+          img.loading = 'lazy';
+          gallery.appendChild(img);
+        });
+      });
+  </script>
+</body>
+</html>
